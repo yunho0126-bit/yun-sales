@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17332c">
+<meta name="theme-color" content="#1c1c1c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -180,12 +180,34 @@ tr.open td{background:var(--series-1-soft)}
   .row{gap:8px}
   .drop{padding:16px}
 }
+
+/* ===== YUN 브랜드 테마 ===== */
+.viz-root{--surface-0:#f6f5f3;--surface-1:#ffffff;--surface-2:#f6f4f0;--border:#e7e4de;--grid:#efece7;--rule:#ddd8cf;
+  --text-primary:#1a1a1a;--text-secondary:#5a5752;--text-muted:#8a867f;
+  --series-1:#f08f00;--series-1-soft:#f08f001f;--series-2:#2b2b2b;
+  --good:#1a8a4a;--bad:#d1372a;--warn:#b25b00;--warn-soft:#fff3e0;--band:#1c1c1c;--band-2:#2a2a2a}
+@media (prefers-color-scheme:dark){:root .viz-root{--surface-0:#121212;--surface-1:#1b1b1b;--surface-2:#232323;--border:#2e2e2e;--grid:#262626;--rule:#383838;
+  --text-primary:#f2f2f2;--text-secondary:#bdbdbd;--text-muted:#8c8c8c;
+  --series-1:#ff9d1a;--series-1-soft:#ff9d1a26;--series-2:#e8e8e8;--good:#4cc27c;--bad:#ff6b5e;--warn:#ffb049;--warn-soft:#3a2a10;--band:#0b0b0b;--band-2:#1f1f1f}}
+.brandlogo{height:40px;width:auto;flex:none;display:block}
+.band{border-bottom:3px solid var(--series-1)}
+.band h1{letter-spacing:-.01em}
+.btn.primary{background:var(--series-1);border-color:var(--series-1);color:#fff}
+.seg button.on{background:var(--text-primary);border-color:var(--text-primary);color:var(--surface-1)}
+.ptabs button.on{border-bottom-color:var(--series-1)}
+.tile.hero{background:var(--band);border-color:var(--band)}
+.tile.hero .val{color:#fff}
+.tile.hero .lab,.tile.hero .meta{color:#b5b5b5}
+.cbtn{color:#1c1c1c}
+.suite{border-color:#4a4a4a;color:#e6e6e6}.suite:hover{background:#2a2a2a}
+.viewtag{color:var(--series-1)}
+@media(max-width:700px){.brandlogo{height:30px} .ptabs button.on{border-top-color:var(--series-1);color:var(--series-1)}}
 </style>
 </head>
 <body>
 <div class="viz-root">
 <div id="login" class="loginwrap hidden"><form id="loginForm" class="logincard">
-  <div class="seal" aria-hidden="true" style="margin:0 auto 14px">윤</div>
+  <img src="logo.png" alt="YUN" style="height:56px;display:block;margin:0 auto 16px">
   <h2 style="text-align:center;margin:0 0 4px">실매출</h2><p class="note" style="text-align:center;margin:0 0 16px">로그인해 주세요</p>
   <label class="f">이메일<input type="email" id="lgEmail" autocomplete="username" required></label>
   <label class="f" style="margin-top:10px">비밀번호<input type="password" id="lgPw" autocomplete="current-password" required></label>
@@ -193,7 +215,7 @@ tr.open td{background:var(--series-1-soft)}
   <div id="lgMsg" class="msg"></div>
 </form></div>
 <header class="band"><div class="bandin">
-  <div class="seal" aria-hidden="true">윤</div>
+  <img src="logo.png" alt="YUN" class="brandlogo">
   <div><h1>실매출</h1>
   <div class="lede">실제매출 = 판매량 × 실판매가 · 순이익 = 실제매출 − 원가 − 수수료 − 물류비 − 광고비</div></div>
   <div class="collect" style="flex-direction:row;align-items:center;gap:8px"><button type="button" id="refreshBtn" class="cbtn" title="새로고침">↻</button><button type="button" id="logoutBtn" class="suite" style="background:none;cursor:pointer;font-family:inherit">로그아웃</button></div>
