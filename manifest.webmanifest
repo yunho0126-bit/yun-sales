@@ -1,0 +1,16 @@
+{
+  "name": "윤 실매출",
+  "short_name": "실매출",
+  "description": "쿠팡 일별 실제매출·순이익",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f5f2",
+  "theme_color": "#17332c",
+  "lang": "ko",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
