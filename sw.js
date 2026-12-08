@@ -1,5 +1,5 @@
 // 앱 화면만 캐시 (데이터는 항상 서버에서). 새 버전이 올라오면 자동으로 바뀜.
-const CACHE = 'shell-v1';
+const CACHE = 'shell-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });

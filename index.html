@@ -203,7 +203,7 @@ tr.open td{background:var(--series-1-soft)}
     <div class="filters"><span class="fg"><span class="small muted">보기</span><span class="seg" id="accTabs"></span></span>
       <span class="fg"><span class="small muted" style="margin-left:8px">기간</span>
       <input type="date" id="pFrom"><span class="muted">~</span><input type="date" id="pTo"></span>
-      <span class="fg"><span class="seg" id="presets"><button data-p="7">최근 7일</button><button data-p="30">최근 30일</button><button data-p="thisM" class="on">이번 달</button><button data-p="lastM">지난 달</button><button data-p="all">전체</button></span></span>
+      <span class="fg"><span class="seg" id="presets"><button data-p="y">어제</button><button data-p="7">최근 7일</button><button data-p="30">최근 30일</button><button data-p="thisM" class="on">이번 달</button><button data-p="lastM">지난 달</button><button data-p="all">전체</button></span></span>
     </div>
     <nav class="ptabs" id="ptabs" role="tablist">
       <button data-v="dash" class="on">대시보드</button><button data-v="input">매출 입력</button><button data-v="opt">옵션별</button><button data-v="cost">판매가·원가 관리</button>
@@ -776,7 +776,8 @@ function handleFiles(files){
 }
 function setPreset(k){
   const t=kstDate(-1), today=kstDate();
-  if(k==='7'){pFrom=shift(t,-6);pTo=t}
+  if(k==='y'){pFrom=t;pTo=t}
+  else if(k==='7'){pFrom=shift(t,-6);pTo=t}
   else if(k==='30'){pFrom=shift(t,-29);pTo=t}
   else if(k==='thisM'){pFrom=today.slice(0,8)+'01';pTo=t<pFrom?pFrom:t}
   else if(k==='lastM'){const f=shift(today.slice(0,8)+'01',-1);pFrom=f.slice(0,8)+'01';pTo=f}
